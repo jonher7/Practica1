@@ -1,0 +1,37 @@
+.container {
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 20px 20px 30px 20px 10px;
+    grid-template-areas:"image/jpeg" "header";
+    border: 2px solid rgb(78, 78, 205);
+    position:relative;
+    background-color: rgb(168, 217, 237);
+}
+.imagen {
+    grid-row: span 5; /* Ocupará 2 filas */
+    grid-column: 1; /* Primera columna */
+}
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ajusta la imagen sin deformarla */ 
+}
+.item-1{
+    grid-row: 1/3;
+    grid-column:2;
+    font-size:30px;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+.item-2{
+    grid-row: 3;
+    grid-column:2;
+    font-size:20px;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+.item-3{
+    grid-row: 4;
+    grid-column:2;
+    border: 1px solid black;
+    font-size:15px;
+    background-color: azure;
+}

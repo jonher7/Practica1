@@ -1,0 +1,288 @@
+body { font-family: Arial, sans-serif; text-align: center; }
+.calendar { 
+    width: 900px; 
+    margin: 20px auto; 
+    border: 4px solid #7d1361; 
+    padding: 10px; 
+}
+.calendar-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border: 4px solid #661717;
+}
+.calendar-days { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 5px; 
+    border: 4px solid #35ad17;
+}
+.day { 
+    padding: 30px; 
+    border: 1px solid #ccd611; 
+}
+
+.dias{
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr);
+    border: 4px solid #cd8e22; 
+}
+.l{ grid-template-columns:1;}
+.m{ grid-column:2;}
+.x{ grid-column:3;}
+.j{ grid-column:4;}
+.v{ grid-column:5;}
+.s{ grid-column:6;}
+.d{ grid-column:7;}
+
+.cambio_semana_año{
+    float: right;
+    margin-top: 10px;
+}
+
+.festivo{ 
+    background-color: rgb(223, 120, 41);
+}
+.festivo_semana_santa{
+    background-color: rgb(27, 182, 91);
+}
+.vacaciones{
+    display: flex;
+    justify-content: space-between; 
+    align-items: right; 
+    border: 4px solid #24c927;
+    height: 60px;   /* Alto fijo */
+    font-size: 18px;
+}
+.vacaciones_2{
+    display:flex;
+    justify-content:space-between;
+    align-items:right;
+    
+}
+
+ .modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); 
+ }
+            
+.modal-content { 
+background-color: white; 
+margin: 15% auto; 
+padding: 20px; 
+border: 1px solid #888; 
+width: 300px; 
+text-align: center; 
+border-radius: 10px; 
+}
+
+.close { 
+color: red; 
+float: right; 
+font-size: 24px; 
+font-weight: bold; 
+cursor: pointer; 
+}
+.month-container {
+   display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background: rgb(239, 236, 236);
+    border-radius: 20px;
+    border: 1px solid black;
+    text-align: center;
+
+   
+
+}
+.ensenar{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+}
+.dia-año {
+    background: rgb(238, 238, 241);
+    border: 2px solid #120d02; 
+}
+.rejilla-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    
+}
+
+#cuadro {
+  width: 100%;
+  height: 200px;
+  border: 2px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box; /* Asegura que el border se incluya dentro del ancho total */
+}
+
+#overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+ #modal1 {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -20%);
+      background: white;
+      padding: 20px;
+      border: 1px solid #ccc;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+	
+	#overlay2 {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+ #modal2 {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -20%);
+      background: white;
+      padding: 20px;
+      border: 1px solid #ccc;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+#overlay3 {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+ #modal3 {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -20%);
+      background: white;
+      padding: 20px;
+      border: 1px solid #ccc;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      z-index: 1000;
+    }	
+
+    .circulo-wrapper {
+        display: flex;
+        gap: 4px;
+        margin-top: 4px;
+    }
+    .circulo {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+    }
+    #resumen-container {
+        margin: 20px 0;
+        padding: 15px;
+        background: #f5f5f5;
+        border-radius: 8px;
+      }
+      
+      #tabla-resumen {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      
+      #tabla-resumen th, #tabla-resumen td {
+        padding: 8px;
+        text-align: center;
+        border: 1px solid #ddd;
+      }
+      
+      #tabla-resumen th {
+        background-color: #4CAF50;
+        color: white;
+      }
+      
+      #tabla-resumen tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.4);
+    }
+    
+    .modal-content {
+        background-color: #fefefe;
+        margin: 10% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+        max-width: 500px;
+        border-radius: 5px;
+    }
+    
+    .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 10px 0;
+    }
+    
+    .modal-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+    .resumen-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.resumen-table th, .resumen-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.resumen-table th {
+    background-color: #f2f2f2;
+    position: sticky;
+    top: 0;
+}
+
+.resumen-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+          
+			
+			
+			
+			

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            Gestor Personal de Calendario Laboral
+        </title>
+        <style>
+            
+        </style>
+        <link href="calendario.css" rel="stylesheet">
+        <link href="calendario_cabecera.css" rel="stylesheet">
+    </head>
+<body>
+	<div class="container">
+        <div class="imagen">
+            <img src="data:image/jpeg;base64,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">
+        </div>
+        <div class="item item-1"> Calendario Josemari</div>
+        <div class="item item-2"> Tu tiempo, tu camino</div>
+        <div class="item item-3">Aranguren_Subiza+Hernandez_Jimenez</div>
+	</div>
+    <div class="cambio_semana_año">
+        <button onclick="mensual()">Mensual</button>
+        <button onclick="anual()">Anual</button>
+    </div>
+    <div class="calendar">
+        <div class="calendar-header">
+        </div>
+		<div class="dias">
+            <!-- 
+            <div class="l"> Lunes</div>
+            <div class="m"> Martes</div>
+            <div class="x">Miercoles</div>
+            <div class="j">Jueves</div>
+            <div class="v">Viernes</div>
+            <div class="s">Sabado</div>
+            <div class="d">Domingo</div>-->
+        </div>
+        <div class="calendar-days" id="calendar-days"></div>
+    </div>
+	 <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="selected-date"></h3>
+            <select id="event-type">
+                <option value="Laborable">Laborable</option>
+                <option value="Pase">Pase</option>
+                <option value="Guardia 6h">Guardia 6h</option>
+                <option value="Guardia 13h">Guardia 13h</option>
+                <option value="Guardia 17h">Guardia 17h</option>
+                <option value="Guardia 24h">Guardia 24h</option>
+                <option value="Libre">Libre</option>
+				        <option value="Vacaciones">Vacaciones</option>
+                <option value="APP">APP</option>
+            </select>
+            <button id="save-event">Guardar</button>
+        </div>
+    </div>
+	
+	
+	
+	
+	<button id="Excedencia">Excedencia</button>
+	<button id="Permiso">Permiso</button>
+	<button id="Mover">Mover</button>
+	
+	<button id="Eliminar_Excedencias">Eliminar Excedencias</button>
+	<button id="Eliminar_Permisos">Eliminar Permisos</button>
+	<button onclick="openReduccionModal()">Añadir Reducción</button>
+	<button onclick="eliminar_reduccion()">Eliminar Reducción</button>
+	<button onclick="openListasModal()">Cargar Lista Predefinida</button>
+  <button onclick="guardarDatos()">Guardar Calendario</button>
+  <button onclick="openBorrarModal()">Borrar Datos</button>
+  <input type="file" id="cargar-archivo" accept=".json" style="display: none">
+  <button onclick="document.getElementById('cargar-archivo').click()">Cargar Calendario</button>
+	
+	<div id="overlay"></div>
+  <div id="modal1">
+    <h3>Asignar intervalo de excedencia</h3>
+    
+    <label for="inicio">Fecha de inicio:</label>
+    <input type="date" id="inicio" name="inicio">
+
+    <label for="fin">Fecha de fin:</label>
+    <input type="date" id="fin" name="fin">
+
+    <button id="cerrarModal">Cerrar</button>
+    <button id="guardar">Guardar</button>
+  </div>
+  
+  <div id="overlay2"></div>
+  <div id="modal2">
+    <h3>Asignar intervalo de permiso</h3>
+    
+	<label for="motivo">Motivo:</label>
+  <input type="text" id="nombre" placeholder="Escribe tu motivo">
+	
+    <label for="inicio2">Fecha de inicio:</label>
+    <input type="date" id="inicio2" name="inicio2">
+	
+	 <label for="unidad">Unidad:</label>
+	<select id="unidad">
+    <option value="dias">Días</option>
+    <option value="semanas">Semanas</option>
+  </select>
+
+
+    <label for="cantidad">Cantidad:</label>
+  <input type="number" id="cantidad" min="1">
+
+    <button id="cerrarModal2">Cerrar</button>
+    <button id="guardar2">Guardar</button>
+  </div>
+  </div>
+  
+  
+	<div id="cuadro"></div>
+	
+	<div id="overlay3"></div>
+  <div id="modal3">
+    <h3>Mover dias</h3>
+    
+    <label for="inicio3">Fecha de inicio:</label>
+    <input type="date" id="inicio3" name="inicio3">
+
+    <label for="fin">Fecha de fin:</label>
+    <input type="date" id="fin3" name="fin3">
+
+	<label for="unidad3">Unidad:</label>
+	<select id="unidad3">
+    <option value="dias">Días</option>
+    <option value="semanas">Semanas</option>
+  </select>
+  
+  <select id="movimiento3">
+    <option value="adelantar">Adelantar</option>
+    <option value="atrasar">Atrasar</option>
+  </select>
+
+
+    <label for="cantidad3">Cantidad de dias:</label>
+  <input type="number" id="cantidad3" min="1">
+
+    <button id="cerrarModal3">Cerrar</button>
+    <button id="guardar3">Guardar</button>
+  </div>
+
+
+
+  <div id="reduccion" class="modal">
+    <div class="modal_content">
+      <span class="close" onclick="closeReduccionModal()">&times;</span>
+      <h3>Añadir Reducción de Jornada</h3>
+      <label for="reduccion_inicio">Fecha Inicio:</label>
+      <input type="date" id="reduccion_inicio">
+      
+      <label for="reduccion_fin">Fecha Fin:</label>
+      <input type="date" id="reduccion_fin">
+      
+      <label for="reduccion_tipo">Tipo de Reducción:</label>
+      <select id="reduccion_tipo">
+        <option value="1/8">1/8</option>
+        <option value="1/6">1/6</option>
+        <option value="1/4">1/4</option>
+        <option value="1/3">1/3 </option>
+        <option value="2/5">2/5</option>
+        <option value="1/2">1/2</option>
+        <option value="2/3">2/3</option>
+      </select>
+      
+      <button onclick="guardarReduccion()">Guardar Reducción</button>
+    </div>
+  </div>
+  <div id="listas-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeListasModal()">&times;</span>
+      <h3>Cargar Lista Predefinida</h3>
+      
+      <label for="lista-tipo">Tipo de días:</label>
+      <select id="lista-tipo">
+        <option value="festivos">Festivos</option>
+        <option value="guardias_24h">Guardias 24h</option>
+        <option value="guardias_17h">Guardias 17h</option>
+        <option value="guardias_6h">Guardias 6h</option>
+        <option value="guardias_13h">Guardias 13h</option>
+        <option value="pases">Pases</option>
+        <option value="vacaciones">Vacaciones</option>
+      </select>
+      
+      <label for="lista-datos">Datos (YYYY-MM-DD, uno por línea):</label>
+      <textarea id="lista-datos" rows="10" placeholder="Ejemplo:\n2023-12-25\n2024-01-01"></textarea>
+      
+      <div class="modal-buttons">
+        <button onclick="fusionarLista()">Fusionar</button>
+        <button onclick="reemplazarLista()">Reemplazar</button>
+      </div>
+    </div>
+  </div>
+  <div id="resumen-container">
+    <h3>Resumen</h3>
+    <table id="tabla-resumen" class="resumen-table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Asignados</th>
+          <th>Generados</th>
+          <th>Restantes</th>
+          <th>Excedentes</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+  <div id="borrar-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeBorrarModal()">&times;</span>
+      <h3>Borrar Datos</h3>
+      
+      <label>Año a borrar:</label>
+      <input type="number" id="borrar-ano" min="2000" max="2100" value="2025">
+      
+      <label>Tipos a borrar:</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="borrar-tipo" value="festivos" checked> Festivos</label>
+        <label><input type="checkbox" name="borrar-tipo" value="guardias"> Guardias</label>
+        <label><input type="checkbox" name="borrar-tipo" value="vacaciones" checked> Vacaciones</label>
+        <label><input type="checkbox" name="borrar-tipo" value="pases"> Pases</label>
+        <label><input type="checkbox" name="borrar-tipo" value="reducciones" checked> Reducciones</label>
+        <label><input type="checkbox" name="borrar-tipo" value="permisos"> Permisos</label>
+        <label><input type="checkbox" name="borrar-tipo" value="excedencias"> Excedencias</label>
+      </div>
+      
+      <div class="modal-buttons">
+        <button onclick="confirmarBorrado()">Borrar</button>
+        <button onclick="guardarYBorrar()">Guardar y Borrar</button>
+        <button onclick="closeBorrarModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  
+
+
+    <script src="calendario.js"></script> 
+    <script src="festivos.js"></script> 
+</body>
+</html>
